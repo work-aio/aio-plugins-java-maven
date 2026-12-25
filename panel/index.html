@@ -6,42 +6,47 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <p id="status" role="status"></p>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="icon-closed" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4" class="line"/></symbol>
+        <symbol id="icon-open" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" class="line"/></symbol>
+        <symbol id="icon-run" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="#8be36b"/></symbol>
+        <symbol id="icon-load" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.8h-2.8" class="line"/></symbol>
+        <symbol id="icon-skip" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.3" class="line"/><path d="m4.3 11.7 7.4-7.4" class="line"/></symbol>
+        <symbol id="icon-project" viewBox="0 0 16 16"><path d="M2.2 12.5 4 5.2M3.6 7.2C4.5 5.6 7.6 4.1 7.1 7l-1.2 5.5M6.9 7.2c1-1.7 4.3-3 3.7 0l-.9 4c-.2 1.1.4 1.5 1.5 1.2" fill="none" stroke="#6ea8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="icon-folder" viewBox="0 0 16 16"><path d="M7 12.5H2.7c-.7 0-1.2-.5-1.2-1.2V4.2C1.5 3.5 2 3 2.7 3h2.9l1.5 1.7h5.2c.7 0 1.2.5 1.2 1.2v1.6" class="line"/></symbol>
+        <symbol id="icon-lifecycle" viewBox="0 0 16 16"><use href="#icon-folder"/><circle cx="11.5" cy="11.5" r="2" class="mark"/><path d="M11.5 8.3v1M11.5 13.7v1M8.3 11.5h1M13.7 11.5h1M9.2 9.2l.7.7M13.1 13.1l.7.7M9.2 13.8l.7-.7M13.1 9.9l.7-.7" class="mark"/></symbol>
+        <symbol id="icon-dependencies" viewBox="0 0 16 16"><use href="#icon-folder"/><path d="M9.3 14.5v-3M11.7 14.5V9M14.1 14.5v-4" class="mark wide"/></symbol>
+        <symbol id="icon-checked" viewBox="0 0 16 16"><use href="#icon-folder"/><path d="m8.8 12 1.9 1.9 3.8-4" class="mark"/></symbol>
+        <symbol id="icon-goal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3" class="mark"/><path d="M8 2.8v1.6M8 11.6v1.6M2.8 8h1.6M11.6 8h1.6M4.3 4.3l1.2 1.2M10.5 10.5l1.2 1.2M4.3 11.7l1.2-1.2M10.5 5.5l1.2-1.2" class="mark"/></symbol>
+        <symbol id="icon-library" viewBox="0 0 16 16"><path d="M4 13V5M8 13V3M12 13V7" class="line bars"/></symbol>
+      </defs>
+    </svg>
 
-    <section id="project" hidden>
-      <div id="goals" class="goals" role="group" aria-label="Run in a tab"></div>
-      <div id="confirm" class="confirm" hidden>
-        <p id="confirm-text"></p>
-        <button id="confirm-yes" type="button" class="danger">Deploy</button>
-        <button id="confirm-no" type="button">Cancel</button>
-      </div>
-      <label class="check"><input id="skip-tests" type="checkbox"> Skip tests</label>
-
-      <fieldset id="modules-box">
-        <legend>Modules</legend>
-        <p class="hint">All of them when none is chosen.</p>
-        <div id="modules"></div>
-      </fieldset>
-      <fieldset id="profiles-box">
-        <legend>Profiles</legend>
-        <div id="profiles"></div>
-      </fieldset>
-    </section>
-
+    <div id="bar" class="bar" role="toolbar" aria-label="Maven" hidden>
+      <button id="load" type="button" title="Ask Maven about all projects, and download their libraries"><svg class="icon" aria-hidden="true"><use href="#icon-load"/></svg>Load</button>
+      <button id="skip-tests" type="button" title="Skip tests, except with the goal test" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-skip"/></svg>Skip tests</button>
+      <button id="versions" type="button" title="Choose or download a version of Maven" aria-expanded="false" aria-controls="tools"></button>
+    </div>
     <section id="tools" hidden>
-      <h2>Maven</h2>
-      <select id="maven" aria-label="Maven for this project"></select>
+      <label for="maven">Maven for this project</label>
+      <select id="maven"></select>
       <p id="maven-path" class="hint"></p>
-
-      <h2>Download</h2>
-      <div class="bar">
-        <select id="version" aria-label="Version to download"></select>
+      <label for="version">Download another version</label>
+      <div class="download">
+        <select id="version"></select>
         <button id="download" type="button">Download</button>
       </div>
       <p id="download-status" class="hint" role="status"></p>
       <ul id="downloaded"></ul>
-      <button id="refresh" type="button">Refresh</button>
     </section>
+    <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="confirm-text" hidden>
+      <p id="confirm-text"></p>
+      <button id="confirm-yes" type="button" class="danger">Deploy</button>
+      <button id="confirm-no" type="button">Cancel</button>
+    </div>
+    <p id="status" class="hint" role="status"></p>
+    <div id="tree" role="tree" aria-label="Maven projects"></div>
     <script type="module" src="app.js"></script>
   </body>
 </html>

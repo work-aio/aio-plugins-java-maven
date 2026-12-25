@@ -35,8 +35,8 @@ export const onProject = (listener) => listeners.add(listener);
 /** Runs a command of plugin.json. Resolves to `{ code, output, error }` when it has ended. */
 export const run = (command, input = "") => ask("run", { command, input });
 
-/** Runs a command of plugin.json in a tab of the project. Resolves when the tab is open. */
-export const open = (command) => ask("open", { command });
+/** Runs a command of plugin.json in a tab of the project, with a text for `${input}`. Resolves when the tab is open. */
+export const open = (command, input = "") => ask("open", { command, input });
 
 /** What was saved under a key, or null. Values are texts. */
 export const load = (key) => ask("get", { key });

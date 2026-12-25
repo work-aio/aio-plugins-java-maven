@@ -1,15 +1,14 @@
 #!/bin/bash
 # Tells the panel what there is, as lines of fields with tabs between them:
 #   maven   source, version, path      a Maven on this Mac
-#   wrapper version                    the project has its own
-#   auto    path or "wrapper"          what is used when nothing was chosen
+#   wrapper folder, version            a mvnw in the project
 #   choice  name, value                what was chosen for this project
-#   pom     folder, content in base64  a pom.xml of the project
+#   pom     folder, content in base64  a pom.xml in the project
+#   more                               there are more of them than fit
+#   root    folder, fresh or stale     what "Load" found out follows; see model.xsl and load.sh
+#   loading                            "Load" is running
 set -uo pipefail
 . "$(dirname "$0")/common.sh"
-
-[ -f mvnw ] && printf 'wrapper\t%s\n' "$(wrapper_version)"
-printf 'auto\t%s\n' "$(automatic)"
 
 seen=$'\n'
 while IFS=$'\t' read -r source path; do
@@ -23,12 +22,31 @@ done <<< "$(launchers)"
 
 [ -f "$choice" ] && sed 's/^/choice	/' "$choice"
 
-# The app takes 4 MB of output at most. The page follows the modules from the first pom.xml.
-[ -f pom.xml ] || exit 0
+[ -f "$loading" ] && kill -0 "$(cat "$loading")" 2> /dev/null && echo loading
+
+# The app takes 4 MB of output at most.
 size=0
 while IFS= read -r pom; do
+  [ -n "$pom" ] || continue
   size=$((size + $(wc -c < "$pom")))
-  [ "$size" -lt 2500000 ] || break
+  if [ "$size" -gt 1500000 ]; then
+    echo more
+    break
+  fi
   folder="$(dirname "${pom#./}")"
+  [ -f "$folder/mvnw" ] && printf 'wrapper\t%s\t%s\n' "$folder" "$(wrapper_version "$folder")"
   printf 'pom\t%s\t%s\n' "$folder" "$(base64 < "$pom" | tr -d '\n')"
-done <<< "$(find . -maxdepth 6 \( -name '.?*' -o -name target -o -name node_modules -o -name src \) -prune -o -name pom.xml -type f -print | awk '{ print gsub("/", "/"), $0 }' | sort -n | cut -d' ' -f2- | head -300)"
+done <<< "$(poms)"
+
+sum="$(poms_sum)"
+size=0
+for model in "$models"/*; do
+  [ -f "$model" ] || continue
+  size=$((size + $(wc -c < "$model")))
+  [ "$size" -lt 1800000 ] || break
+  # The first line has the folder, and the sum of the files that were read.
+  IFS=$'\t' read -r folder read_sum < "$model"
+  [ -f "$folder/pom.xml" ] || continue
+  printf 'root\t%s\t%s\n' "$folder" "$([ "$read_sum" = "$sum" ] && echo fresh || echo stale)"
+  sed 1d "$model"
+done

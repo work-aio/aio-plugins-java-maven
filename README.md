@@ -1,7 +1,8 @@
 # Maven for Work-AiO
 
-Adds a **Maven** tab to **Carson CLI**, the terminal and code window of Work-AiO, to the left of *Files*. It finds the
-versions of Maven on your Mac, downloads others, and runs Maven in the project that is open.
+Adds a **Maven** tab to **Carson CLI**, the terminal and code window of Work-AiO, to the left of *Files*. It shows the
+Maven projects of a repository as a tree and runs their goals. It also finds the versions of Maven on your Mac, and
+downloads others.
 
 ![The Maven tab](images/maven.png)
 
@@ -14,35 +15,51 @@ It needs Work-AiO 0.3.0 or later, and Java for Maven itself.
    *Install*.
 3. Choose a project and click *Maven*.
 
-## Run Maven
+## The tree
 
-Each button opens a tab, where you see the output and can stop it with `Ctrl+C`.
+All Maven projects of the repository are there: the one at the top with its modules, and those in other folders that no
+`pom.xml` has as a module. Each one has:
 
-| Button | Runs | |
-| --- | --- | --- |
-| Load | `mvn --update-snapshots dependency:go-offline` | Downloads the libraries and plugins, and reads `pom.xml` again |
-| Clean | `mvn clean` | Deletes what was built |
-| Compile | `mvn compile` | |
-| Test | `mvn test` | Also runs tests when *Skip tests* is on |
-| Package | `mvn package` | Builds the `.jar` or `.war` |
-| Verify | `mvn verify` | |
-| Install | `mvn install` | Puts the result into `~/.m2` on this Mac |
-| Deploy | `mvn deploy` | Uploads the result to the shared repository. Asks first |
+- **Lifecycle**: `clean`, `validate`, `compile`, `test`, `package`, `verify`, `install`, `site` and `deploy`
+- **Plugins** with their goals
+- **Dependencies** with their versions
+- **Repositories**
+- its modules
 
-*Load*, *Clean*, *Package* and *Install* are also in the menu of a project: right-click it on the left.
+**Double-click** a phase or a goal to run it, click its `▶`, or press `Enter`. It runs in a tab, where you see the
+output
+and can stop it with `Ctrl+C`. The arrow keys work as in any tree.
 
-What you choose is saved for each project, and counts for the menu too:
+### Load
 
-- **Skip tests** adds `-DskipTests`.
-- **Modules**: only these are built, and what they need from the project. *Clean* and *Deploy* only take the modules
-  that you chose, and nothing else.
-- **Profiles** are those in the `pom.xml` files of the project.
+When the tab is opened, it only reads the `pom.xml` files, and Maven is not started. Click **Load** to ask Maven for the
+rest: profiles, plugins and versions that come from a parent, such as those of Spring Boot, and the goals of plugins. It
+also downloads all libraries, and shows what it does in a tab.
 
-After you changed a `pom.xml`, click *Refresh* or *Load*.
+After a `pom.xml` was changed, the tab says so. Click *Load* again.
+
+### What runs
+
+| You run | Maven gets |
+| --- | --- |
+| A phase of a project that has modules | The phase for all of it |
+| `validate`, `compile`, `test`, `package`, `verify` or `install` of a module | `--projects` with the module and those in it, and `--also-make`: what it needs from the project is built too |
+| `clean`, `site` or `deploy` of a module, or a goal of a plugin | `--projects` only: nothing else is deleted, uploaded or started |
+
+`deploy` uploads to the shared repository of your project, so it asks first when you run it here.
+
+These are saved for each project, and also count for the menu:
+
+- **Profiles**: tick those that Maven should use.
+- **Skip tests** adds `-DskipTests`, except when you run `test`.
+
+*Load*, *Clean*, *Package* and *Install* are also in the menu of a project: right-click it on the left. There they are
+for the `pom.xml` at the top.
 
 ## Which Maven is used
 
-*Auto* takes the wrapper (`mvnw`) of the project if it has one. Otherwise it takes the `mvn` that a terminal would
+The button at the top right of the tab shows the version, and opens the choice. *Auto* takes the wrapper (`mvnw`) in the
+folder of the Maven project, or the one at the top of the repository. Otherwise it takes the `mvn` that a terminal would
 start, and then any other that was found. You can also choose one yourself. The list has what is in:
 
 - the project itself (`mvnw`)
@@ -64,9 +81,12 @@ downloaded here.
 
 - It runs the scripts in [`scripts`](scripts), and `mvn` or `mvnw` when you ask for it. Maven runs code of the project,
   as it does in a terminal.
-- It connects to `repo.maven.apache.org`: to list versions when the tab is opened, and to download one. What Maven
+- It connects to `repo.maven.apache.org`: to list versions when you open the choice of Maven, and to download one.
+  What Maven
   itself connects to depends on your project and settings.
-- It saves downloads and choices in `~/Library/Application Support/aio-maven`. That folder stays when you remove the
+- *Load* uses the `help` and `dependency` plugins of Maven.
+- It saves downloads, choices and what *Load* found out in `~/Library/Application Support/aio-maven`. That folder
+  stays when you remove the
   plugin; delete it if you do not need it any more.
 
 ## When something does not work
@@ -75,8 +95,10 @@ downloaded here.
 | --- | --- |
 | *There is no Maven on this Mac* | Download a version in the tab |
 | *… is not there any more* | The chosen version was removed or updated. Choose another one, or *Auto* |
-| *This project has no pom.xml* | It has to be at the top of the project |
-| A module or a profile is missing | Its name has a comma or begins with `-`, `!`, `+`, `?` or `:`; or its folder is more than 5 levels deep or below `src` or `target` |
+| Profiles, versions or goals are missing | Click *Load* |
+| *Not everything could be loaded* | The tab of *Load* tells why, for example a server that needs a password. What was found is shown |
+| A project is missing | It is more than 5 folders deep, or in a folder that is hidden or called `src`, `target` or `node_modules` |
+| A module cannot find another one | Run `install` for the whole project once |
 | A download takes too long | It is stopped after 90 seconds. Try it again with a better connection |
 | *JAVA_HOME* or *release version … not supported* | Maven uses the Java of your terminal. Set `JAVA_HOME` in the profile of your shell |
 

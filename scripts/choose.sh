@@ -8,7 +8,7 @@ new="$(mktemp "$choice.XXXXXX")"
 trap 'rm -f "$new"' EXIT
 while IFS=$'\t' read -r name value; do
   case "$name" in
-    maven | skip-tests | profiles | modules) printf '%s\t%s\n' "$name" "$value" >> "$new" ;;
+    maven | skip-tests | profiles) printf '%s\t%s\n' "$name" "$value" >> "$new" ;;
     *) fail "There is nothing called \"$name\" to choose." ;;
   esac
 done
