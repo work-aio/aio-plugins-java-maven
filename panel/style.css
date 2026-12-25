@@ -1,0 +1,132 @@
+/* Without a dark color scheme the frame would have a white background. */
+:root {
+  color-scheme: dark;
+  color: #e6e7ec;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 4px 14px 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h2,
+legend {
+  margin: 0;
+  padding: 18px 0 6px;
+  color: #9ca0b0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+p {
+  margin: 6px 0;
+}
+
+.hint {
+  color: #9ca0b0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#status:empty,
+.hint:empty {
+  display: none;
+}
+
+.error {
+  color: #ff8fa0;
+}
+
+button,
+select {
+  padding: 6px 10px;
+  border: 1px solid #424552;
+  border-radius: 8px;
+  background: #32353f;
+  color: inherit;
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  min-width: 0;
+  background: #1c1e24;
+}
+
+button:hover:not(:disabled) {
+  background: #424552;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button.danger {
+  border-color: #ff8fa0;
+  color: #ff8fa0;
+}
+
+:focus-visible {
+  outline: 2px solid #6ea8ff;
+  outline-offset: 1px;
+}
+
+.goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.confirm {
+  margin-top: 10px;
+  padding: 8px 12px 12px;
+  border: 1px solid #ff8fa0;
+  border-radius: 8px;
+}
+
+.confirm button + button {
+  margin-left: 8px;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.goals ~ .check {
+  margin-top: 10px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bar {
+  display: flex;
+  gap: 8px;
+}
+
+ul {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}

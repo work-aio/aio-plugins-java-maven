@@ -1,0 +1,29 @@
+{
+  "api": 1,
+  "name": "Maven",
+  "description": "Finds and downloads versions of Maven, and runs Load, Clean, Install, Deploy and more in a tab next to Files.",
+  "panels": [
+    { "id": "main", "title": "Maven", "page": "panel/index.html", "first": true }
+  ],
+  "commands": [
+    { "id": "load", "title": "Maven: Load", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "load"] },
+    { "id": "clean", "title": "Maven: Clean", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "clean"] },
+    { "id": "compile", "title": "Maven: Compile", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "compile"] },
+    { "id": "test", "title": "Maven: Test", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "test"] },
+    { "id": "package", "title": "Maven: Package", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "package"] },
+    { "id": "verify", "title": "Maven: Verify", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "verify"] },
+    { "id": "install", "title": "Maven: Install", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "install"] },
+    { "id": "deploy", "title": "Maven: Deploy", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/mvn.sh", "deploy"] },
+    { "id": "find", "title": "Find Maven and read the project", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/find.sh"] },
+    { "id": "choose", "title": "Save what was chosen", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/choose.sh"] },
+    { "id": "versions", "title": "List versions to download", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/versions.sh"] },
+    { "id": "download", "title": "Download a version", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/download.sh"] },
+    { "id": "remove", "title": "Remove a downloaded version", "kind": "task", "run": ["/bin/bash", "${plugin}/scripts/remove.sh"] }
+  ],
+  "menus": [
+    { "in": "project", "command": "load" },
+    { "in": "project", "command": "clean" },
+    { "in": "project", "command": "package" },
+    { "in": "project", "command": "install" }
+  ]
+}

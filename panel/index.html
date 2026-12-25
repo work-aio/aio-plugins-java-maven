@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Maven</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <p id="status" role="status"></p>
+
+    <section id="project" hidden>
+      <div id="goals" class="goals" role="group" aria-label="Run in a tab"></div>
+      <div id="confirm" class="confirm" hidden>
+        <p id="confirm-text"></p>
+        <button id="confirm-yes" type="button" class="danger">Deploy</button>
+        <button id="confirm-no" type="button">Cancel</button>
+      </div>
+      <label class="check"><input id="skip-tests" type="checkbox"> Skip tests</label>
+
+      <fieldset id="modules-box">
+        <legend>Modules</legend>
+        <p class="hint">All of them when none is chosen.</p>
+        <div id="modules"></div>
+      </fieldset>
+      <fieldset id="profiles-box">
+        <legend>Profiles</legend>
+        <div id="profiles"></div>
+      </fieldset>
+    </section>
+
+    <section id="tools" hidden>
+      <h2>Maven</h2>
+      <select id="maven" aria-label="Maven for this project"></select>
+      <p id="maven-path" class="hint"></p>
+
+      <h2>Download</h2>
+      <div class="bar">
+        <select id="version" aria-label="Version to download"></select>
+        <button id="download" type="button">Download</button>
+      </div>
+      <p id="download-status" class="hint" role="status"></p>
+      <ul id="downloaded"></ul>
+      <button id="refresh" type="button">Refresh</button>
+    </section>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
