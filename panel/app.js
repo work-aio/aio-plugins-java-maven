@@ -305,12 +305,20 @@ function choose(change) {
   told = "";
   draw();
   const lines = Object.entries(found.choice).map(([key, value]) => `${key}\t${value}\n`);
-  saving = saving.catch(() => {}).then(() => {
+  const saved = saving.catch(() => {}).then(() => {
     // The app would save it for the project that is on screen now.
     if (mine !== turn) throw new Error("The project was changed meanwhile.");
     return task("choose", lines.join(""));
   });
-  void attempt(() => saving)();
+  saving = saved;
+  void saved.catch(async (problem) => {
+    // What waits for it does not start. After that the buttons are of use again, with what is really saved.
+    if (saving === saved) saving = Promise.resolve();
+    if (mine !== turn) return;
+    told = "";
+    await refresh().catch(() => {});
+    if (mine === turn) say("status", problem.message, true);
+  });
 }
 
 /** Downloads or removes a version. */
